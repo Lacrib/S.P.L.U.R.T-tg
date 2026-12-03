@@ -131,6 +131,83 @@ Include test notes and other testing related details as mentioned previously.
 
 Also for any player facing changes, please include a changelog with any relevant changelog types and items that were modified in the PR.
 
+
+## TypeScript
+```typescript
+interface EventChasm {
+  playerFellIntoPit(player: Player): void;
+}
+
+interface Player {
+  grabOntoLedge(): void;
+}
+
+class EventChasmImpl implements EventChasm {
+  playerFellIntoPit(player: Player): void {
+    player.grabOntoLedge();
+  }
+}
+
+class PlayerImpl implements Player {
+  grabOntoLedge(): void {
+    // implementation
+  }
+}
+```
+
+## Markdown
+### Porting Event Chasm to Normal Server
+
+*   **Step 1:** Create a new file `eventChasm.ts` in the `src` directory.
+*   **Step 2:** Import the necessary classes and interfaces.
+*   **Step 3:** Implement the `EventChasm` interface.
+*   **Step 4:** Call the `playerFellIntoPit` method on the `EventChasmImpl` class.
+
+```markdown
+# Porting Event Chasm to Normal Server
+
+## Step 1: Create a new file `eventChasm.ts` in the `src` directory.
+
+## Step 2: Import the necessary classes and interfaces.
+
+## Step 3: Implement the `EventChasm` interface.
+
+## Step 4: Call the `playerFellIntoPit` method on the `EventChasmImpl` class.
+```
+
+## Code
+```typescript
+// eventChasm.ts
+import { Player } from './player';
+
+class EventChasmImpl implements EventChasm {
+  playerFellIntoPit(player: Player): void {
+    player.grabOntoLedge();
+  }
+}
+
+export default EventChasmImpl;
+```
+
+```typescript
+// player.ts
+class PlayerImpl implements Player {
+  grabOntoLedge(): void {
+    // implementation
+  }
+}
+
+export default PlayerImpl;
+```
+
+```typescript
+// main.ts
+import { EventChasmImpl } from './eventChasm';
+
+const eventChasm = new EventChasmImpl();
+eventChasm.playerFellIntoPit(new PlayerImpl());
+```
+
 ## LICENSE
 
 All code after [commit 333c566b88108de218d882840e61928a9b759d8f on 2014/12/31 at 4:38 PM PST](https://github.com/tgstation/tgstation/commit/333c566b88108de218d882840e61928a9b759d8f) is licensed under [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html).
