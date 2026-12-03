@@ -290,6 +290,59 @@ interface BountyListData {
   bounty: BountyListData;
 }
 
+
+## TypeScript
+```typescript
+interface Bounty {
+  id: number;
+  description: string;
+  reason: string;
+  results: string[];
+  suggestedBy: string;
+  reference: string;
+  contactInformation: string;
+}
+
+const bounty: Bounty = {
+  id: 1345,
+  description: `Suggestion: Make gibtonite not completely... gib mining borgs. Not only does this delete all the ore you got on you (which can be a lot), but also disables your GPS, essentially round removing you unless someone just so happens to stumble across your MMI`,
+  reason: `[BOUNTY] okie`,
+  results: [
+    `<:In_help:1056296636348899408>`,
+    `<:In_harm:1056296637909192794>`
+  ],
+  suggestedBy: 'mendidcantbutterfly',
+  reference: 'https://discord.com/channels/908082639704064051/1404686278351655055/1577911541603373097',
+  contactInformation: 'Conta',
+};
+
+console.log(bounty);
+```
+
+## Markdown
+```markdown
+# Bounty Details
+
+## Description
+Suggestion: Make gibtonite not completely... gib mining borgs. Not only does this delete all the ore you got on you (which can be a lot), but also disables your GPS, essentially round removing you unless someone just so happens to stumble across your MMI
+
+## Reason
+[BOUNTY] okie
+
+## Results
+16x <:In_help:1056296636348899408>
+2x <:In_harm:1056296637909192794>
+
+## Suggested By
+mendidcantbutterfly
+
+## Reference
+https://discord.com/channels/908082639704064051/1404686278351655055/1577911541603373097
+
+## Contact Information
+Conta
+```
+
 ## LICENSE
 
 All code after [commit 333c566b88108de218d882840e61928a9b759d8f on 2014/12/31 at 4:38 PM PST](https://github.com/tgstation/tgstation/commit/333c566b88108de218d882840e61928a9b759d8f) is licensed under [GNU AGPL v3](https://www.gnu.org/licenses/agpl-3.0.html).
